@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Habiba 7gag</title>
+
+    <!-- الخط العربي -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <!-- الخط الإنجليزي الرومانسي -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            background: #2b0015;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #ffe6f0;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background: radial-gradient(circle at top, #7a1c45, #2b0015);
+            border-radius: 25px;
+            padding: 30px;
+            max-width: 400px;
+            width: 85%;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(255, 120, 160, 0.4);
+            z-index: 10;
+            border: 1px solid rgba(255, 153, 187, 0.2);
+        }
+
+        .hidden { display: none !important; }
+
+        h2 { font-weight: 700; margin-bottom: 20px; }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 12px;
+            border: 2px solid #ff99bb;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            text-align: center;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .login-btn {
+            background-color: #ff99bb;
+            color: #2b0015;
+            padding: 12px 40px;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 153, 187, 0.3);
+        }
+
+        .login-btn:hover { background-color: #ffb3cc; transform: scale(1.05); }
+
+        .love-img {
+            width: 100%; /* عرض الصورة حسب الـ container */
+            height: auto; /* ارتفاع تلقائي للحفاظ على النسبة */
+            border-radius: 20px;
+            border: 4px solid #ff99bb;
+            object-fit: cover;
+            margin: 0 auto 15px;
+            display: block;
+            box-shadow: 0 0 25px rgba(255, 153, 187, 0.5);
+        }
+
+        /* الجملة فوق الصورة بنفس الخط الرومانسي */
+        .above-image-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #ffd1e6;
+            margin-bottom: 10px;
+        }
+
+        .timer {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ff99bb;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 15px;
+            border-radius: 15px;
+            margin: 20px 0;
+            direction: ltr;
+            letter-spacing: 1px;
+        }
+
+        .message { 
+            line-height: 1.8; 
+            font-size: 1.05rem; 
+            color: #ffebf2; 
+            margin-bottom: 10px;
+        }
+
+        .footer-msg { 
+            margin-top: 25px; 
+            font-family: 'Dancing Script', cursive;
+            color: #ff99bb; 
+            font-weight: 700; 
+            font-size: 1.4rem;
+        }
+
+        .english-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #ffd1e6;
+            margin-bottom: 15px;
+        }
+
+        .heart {
+            position: fixed;
+            top: -10%;
+            user-select: none;
+            z-index: 9999;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- صفحة تسجيل الدخول -->
+    <div id="login-page" class="container">
+        <h2>ادخلي كلمة السر يا حبيبتي ♥️</h2>
+        <input type="password" id="password" placeholder="Password">
+        <br>
+        <button class="login-btn" onclick="checkPassword()">دخول</button>
+    </div>
+
+    <!-- صفحة المحتوى -->
+    <div id="content-page" class="container hidden">
+
+        <!-- الجملة فوق الصورة -->
+        <div class="above-image-text"> My Queen</div>
+
+        <!-- الصورة -->
+        <img src="file:///storage/emulated/0/Android/data/com.teejay.trebedit/files/TrebEdit user files/Sample project - Acme/Habibty ♥️/1000271126.jpg/IMG_20260121_053745.jpg" class="love-img" alt="Habiba">
+
+        <!-- الجملة بخط رومانسي تحت الصورة -->
+        <h2 class="english-text">✨ Since we were together ✨</h2>
+
+        <div id="timer" class="timer">حساب الوقت...</div>
+
+        <div class="message">
+            <p>عيونك نور يملأ قلبي</p>
+            <p>فيها الأمان وفيها حبي</p>
+            <p>عيناك بحر ولم أبلغ سواحله</p>
+            <p>بل تهت فيه وضيعت اتجاهاتي</p>
+        </div>
+
+        <h3 class="footer-msg">I Love You Habiba ♥️</h3>
+    </div>
+
+    <script>
+        const startDate = new Date("2025-11-05T00:00:00").getTime();
+
+        function checkPassword() {
+            if (document.getElementById("password").value === "Habiba") { 
+                document.getElementById("login-page").classList.add("hidden");
+                document.getElementById("content-page").classList.remove("hidden");
+                startTimer();
+                setInterval(createHeart, 400);
+            } else {
+                alert("كلمة السر خطأ! حاولي تاني");
+            }
+        }
+
+        function startTimer() {
+            const timerElement = document.getElementById("timer");
+            setInterval(function() {
+                const now = new Date().getTime();
+                const diff = now - startDate;
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                timerElement.innerHTML = days + " days " + hours + "h " + minutes + "m " + seconds + "s";
+            }, 1000);
+        }
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "♥️";
+
+            const colors = ["#ff4d94", "#ff66aa", "#ff99bb"];
+            heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (Math.random() * 15 + 15) + "px";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            heart.style.position = "fixed";
+            heart.style.top = "-10%";
+            heart.style.zIndex = "9999";
+
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+    </script>
+</body>
+</html>
